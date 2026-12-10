@@ -8,6 +8,8 @@
 
 `kinn` fits neural-network trajectories to kinetic models and measurements using JAX. It supports forward problems with known rate constants and inverse problems that estimate rates from measurements. Both modes support fixed residual weighting or MLE adaptive covariance weighting. The MLE formulation includes SVD conservation constraints and, for inverse problems, automatic variance propagation.
 
+[Read the kinn manual](https://gusmaogabriels.github.io/kinn/) for the interactive forward and inverse examples, downloadable Python training scripts, and CLI reference.
+
 ## Run locally
 
 Python 3.11 or newer is required. Install [kinnlib from PyPI](https://pypi.org/project/kinnlib/); the Python import and command are both `kinn`.

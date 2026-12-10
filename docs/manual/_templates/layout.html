@@ -1,0 +1,23 @@
+{% extends "!layout.html" %}
+
+{% block extrabody %}
+  {{ super() }}
+  {% if pagename in ['forward','inverse','playground'] %}
+  <script type="text/plain" id="kinn-forward-data-python">{% include "forward_data.py" %}</script>
+  {% endif %}
+  <a class="circx-skip" href="#circx-content">{{ _('Skip to content') }}</a>
+{% endblock %}
+
+{% block sidebartitle %}
+  {{ super() }}
+  <span class="circx-release">{{ _('Version') }} {{ release|e }}</span>
+{% endblock %}
+
+{% block mobile_nav %}
+  <a href="{{ pathto(root_doc) }}">{{ project|e }} <span>{{ release|e }}</span></a>
+  <button class="circx-menu" type="button" aria-expanded="false" hidden>{{ _('Menu') }}</button>
+{% endblock %}
+
+{% block document %}
+  <div id="circx-content" tabindex="-1">{{ super() }}</div>
+{% endblock %}

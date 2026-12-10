@@ -1,0 +1,106 @@
+.circx-skip {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background: white;
+  color: var(--teal);
+  transform: translateY(-200%);
+}
+
+.circx-skip:focus {
+  transform: none;
+}
+
+.wy-side-nav-search {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wy-side-nav-search [role="search"] {
+  order: 1;
+  align-self: stretch;
+}
+
+.circx-release {
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+:where(.circx-skip, .circx-menu, .wy-nav-side a, .wy-nav-side button, .wy-nav-top a):focus-visible {
+  outline: 3px solid #007092;
+  outline-offset: -3px;
+}
+
+#circx-navigation[hidden],
+.circx-menu[hidden] {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .wy-nav-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.25rem 1rem;
+    background: #244751;
+    line-height: normal;
+  }
+
+  .wy-nav-top::before,
+  .wy-nav-top::after {
+    display: none;
+  }
+
+  .wy-nav-top a {
+    padding-block: 0.75rem;
+  }
+
+  .wy-nav-top a span {
+    margin-left: 0.25rem;
+    font-weight: normal;
+  }
+
+  .circx-menu {
+    min-height: 44px;
+    padding: 0 0.875rem;
+    background: transparent;
+    border: 1px solid #b6c8ca;
+    border-radius: 4px;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .wy-nav-top :focus-visible {
+    outline-color: white;
+  }
+
+  /* An inline disclosure keeps open navigation reachable without trapping focus. */
+  .wy-nav-content-wrap > .wy-nav-side {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding-bottom: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .wy-nav-content-wrap > .wy-nav-side .wy-side-scroll {
+    width: 100%;
+    height: auto;
+    max-height: 65vh;
+    overflow: auto;
+  }
+
+  .wy-nav-content-wrap > .wy-nav-side .wy-side-nav-search {
+    width: 100%;
+  }
+
+  .wy-nav-content-wrap > .wy-nav-side .wy-side-nav-search > a,
+  .wy-nav-content-wrap > .wy-nav-side .circx-release {
+    display: none;
+  }
+}
