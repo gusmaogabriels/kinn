@@ -1,0 +1,260 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Predict a concentration trajectory &mdash; kinn manual</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/scientific.css?v=d9f686ba" />
+      <link rel="stylesheet" type="text/css" href="_static/navigation.css?v=f8aabd7f" />
+      <link rel="stylesheet" type="text/css" href="_static/decay-refinement.css?v=0e6875a1" />
+      <link rel="stylesheet" type="text/css" href="_static/playground-layout.css?v=08700675" />
+
+  
+    <link rel="canonical" href="https://gusmaogabriels.github.io/kinn/docs/1.0/forward.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/navigation.js?v=d9302f3e"></script>
+      <script src="_static/kinetics.js?v=da2d8f8c"></script>
+      <script src="_static/playground-export.js?v=efd54465"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Recover two rate constants" href="inverse.html" />
+    <link rel="prev" title="Forward and inverse playgrounds" href="playground.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+   
+  
+  <script type="text/plain" id="kinn-forward-data-python">def train_forward(problem):
+    """Fit each trajectory at fixed rates. Score withheld measurements after training."""
+    import jax
+    import jax.numpy as jnp
+    import optax
+    from kinn.basis import model, nn
+    from kinn.rkinn import ACTIVATIONS
+
+    size = len(problem["species"])
+    architecture = problem["surrogate"]
+    kinetics = model(jnp.asarray(problem["stoichiometry"]), nobs=size)
+    log_rates = [jnp.log(jnp.asarray(problem["rate_constants"]))]
+    settings = problem["training"]
+    optimizer = optax.adam(settings["learning_rate"])
+    predictions = []
+
+    for row in problem["datasets"]:
+        net = nn([[1, *architecture["layers"], size]],
+                 [ACTIVATIONS[name] for name in architecture["activations"]], nn_scale=0.3)
+        times = jnp.asarray(row["times"])[:, None]
+        measured = jnp.asarray(row["values"])
+        grid = jnp.asarray(row["collocation_times"])[:, None]
+
+        def loss(weights):
+            concentration = net.batched_state(weights, grid)
+            derivative = net.diff_state(weights, grid)[:, :, 0]
+            residual = derivative - kinetics.batched_eval(log_rates, [concentration])
+            misfit = net.batched_state(weights, times) - measured
+            return jnp.mean(misfit**2) + settings["physics_weight"] * jnp.mean(residual**2)
+
+        def step(_, carry):
+            weights, state = carry
+            updates, state = optimizer.update(jax.grad(loss)(weights), state, weights)
+            return optax.apply_updates(weights, updates), state
+
+        start = net.params[0]
+        weights, _ = jax.lax.fori_loop(0, settings["steps"], step, (start, optimizer.init(start)))
+        future = row["future"]
+        output = {"training_loss": float(loss(weights)), "future_times": future["times"],
+                  "future_observations": future["values"], "future_predictions": [], "future_rmse": None}
+        if future["times"]:
+            predicted = net.batched_state(weights, jnp.asarray(future["times"])[:, None])
+            output["future_predictions"] = predicted.tolist()
+            output["future_rmse"] = float(jnp.sqrt(jnp.mean((predicted - jnp.asarray(future["values"]))**2)))
+        predictions.append(output)
+
+    return {"status": "completed", "steps": settings["steps"], "species": problem["species"],
+            "rate_constants": problem["rate_constants"], "predictions": predictions}</script>
+  
+  <a class="circx-skip" href="#circx-content">Skip to content</a>
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/kinns-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <span class="circx-release">Version 1.0</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Worked examples</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="playground.html">Forward and inverse playgrounds</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="playground.html#forward-predict-concentrations">Forward: predict concentrations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="playground.html#inverse-estimate-rate-constants">Inverse: estimate rate constants</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Predict a concentration trajectory</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#predict-a-serial-reaction-in-the-playground">Predict a serial reaction in the playground</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#run-the-a-b-example">Run the A ⇌ B example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#train-with-python">Train with Python</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="inverse.html">Recover two rate constants</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="inverse.html#change-the-experiment-in-the-playground">Change the experiment in the playground</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inverse.html#run-the-a-b-example">Run the A ⇌ B example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inverse.html#train-with-python">Train with Python</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="adsorption.html">Infer hidden surface coverage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="adsorption.html#run-the-example">Run the example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adsorption.html#train-with-python">Train with Python</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reproduction.html">Replay a published trajectory</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reproduction.html#evaluate-the-checkpoint">Evaluate the checkpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reproduction.html#inspect-the-two-trajectories">Inspect the two trajectories</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Model inputs and CLI reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#choose-the-training-formulation-and-problem">Choose the training formulation and problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#input-contract">Input contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#architecture-and-training">Architecture and training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#results-and-variance-propagation">Results and variance propagation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#jax-execution-and-timings">JAX execution and timings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#python-and-original-research-material">Python and original research material</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+  <a href="index.html">kinn <span>1.0</span></a>
+  <button class="circx-menu" type="button" aria-expanded="false" hidden>Menu</button>
+
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Predict a concentration trajectory</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/forward.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+  <div id="circx-content" tabindex="-1">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="predict-a-concentration-trajectory">
+<h1>Predict a concentration trajectory<a class="headerlink" href="#predict-a-concentration-trajectory" title="Link to this heading"></a></h1>
+<p>How fast does pure A approach equilibrium? Supply the two rate constants for A ⇌ B and train the network on the kinetic balance. The analytic solution gives an independent check at every sampled time.</p>
+<p><img alt="Predict a concentration trajectory. Curves and samples are described below." src="_images/forward.svg" /></p>
+<p>At 1 s the local run predicted A = 0.36634 and B = 0.63362. The analytic values are 0.36652 and 0.63348.</p>
+<section id="predict-a-serial-reaction-in-the-playground">
+<h2>Predict a serial reaction in the playground<a class="headerlink" href="#predict-a-serial-reaction-in-the-playground" title="Link to this heading"></a></h2>
+<p>Press <strong>Train</strong> in <strong>Forward · Data</strong>. The four rates stay fixed while the network fits the early concentration measurements (circles). Look to the right of the observation window: the faded crosses are future sample measurements withheld from the fit. Compare each cross with the curve of the same color. The purple ticks show where the model checks the kinetic equations, including in the future.</p>
+<section class="kinn-export" aria-label="Run this experiment in Python">
+<strong>Train this experiment with Python</strong>
+<p data-status role="status">Loading the experiment settings.</p>
+<p><a class="btn btn-neutral" data-script download hidden>Download training script</a>
+<a class="btn btn-neutral" data-json download hidden>Download input JSON</a></p>
+<pre data-command hidden></pre>
+<details><summary>See the kinn code and training settings</summary>
+<p>With the input JSON in your working directory, this Python code runs the fit and saves the result. The downloadable script includes the input data.</p>
+<pre data-python></pre><p data-note></p>
+<p>Check <code>status</code> in the saved result. <code>converged</code> means the fit met its stopping criteria. <code>max_epochs</code> means it reached the training budget.</p>
+</details>
+</section><div class="kinn-playground" data-preset="forward"></div>
+<p><a href="https://www.gabrielgusmao.com/blog/kinns-playground/#rxn=serial&amp;mode=fwd&amp;algo=manual&amp;colloc=latin&amp;te=2.5">Open the full-page forward playground</a></p></section>
+<section id="run-the-a-b-example">
+<h2>Run the A ⇌ B example<a class="headerlink" href="#run-the-a-b-example" title="Link to this heading"></a></h2>
+<p>Install the release with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">kinnlib==1.0</span></code>. From an empty working directory, run:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>kinn<span class="w"> </span>example<span class="w"> </span>--kind<span class="w"> </span>homogeneous<span class="w"> </span>--mode<span class="w"> </span>forward<span class="w"> </span>--method<span class="w"> </span>fixed<span class="w"> </span>--output<span class="w"> </span>forward.json
+kinn<span class="w"> </span>validate<span class="w"> </span>forward.json
+kinn<span class="w"> </span>run<span class="w"> </span>forward.json<span class="w"> </span>--output<span class="w"> </span>forward-result.json
+</pre></div>
+</div>
+</section>
+<section id="train-with-python">
+<h2>Train with Python<a class="headerlink" href="#train-with-python" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">kinn</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve</span>
+
+<span class="n">problem</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"forward.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">solve</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span>
+<span class="n">Path</span><span class="p">(</span><span class="s2">"forward-result.json"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"status"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"rate_constants"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"species"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"predictions"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"states"</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>This example converged locally with kinnlib 1.0 on CPU. The downloadable files contain the inputs and full output used for this figure.</p>
+<p><a class="reference download internal" download="" href="_downloads/f20f08944ab9b5a19306be392b1cdffa/forward.json"><code class="xref download docutils literal notranslate"><span class="pre">Example</span> <span class="pre">input</span></code></a> · <a class="reference download internal" download="" href="_downloads/192212a5c20fa788711d3aa388dbca87/forward-result.json"><code class="xref download docutils literal notranslate"><span class="pre">Local</span> <span class="pre">run</span> <span class="pre">output</span></code></a></p>
+</section>
+</section>
+
+
+           </div>
+          </div></div>
+
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="playground.html" class="btn btn-neutral float-left" title="Forward and inverse playgrounds" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="inverse.html" class="btn btn-neutral float-right" title="Recover two rate constants" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, kinn contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

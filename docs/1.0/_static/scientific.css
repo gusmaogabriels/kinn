@@ -1,0 +1,198 @@
+
+:root{--ink:#242d32;--muted:#606a70;--line:#d9dfe1;--teal:#295f73;--brown:#845a37}
+.wy-nav-content{max-width:1180px;background:white}.wy-nav-content-wrap{background:#f6f7f8}
+.wy-side-nav-search{background:#f5f6f7;color:#242d32;border-bottom:1px solid #d9dfe1}
+.wy-side-nav-search>a{color:#242d32;font:600 27px Georgia,serif}.wy-nav-side{background:#f5f6f7}
+.wy-menu-vertical a{color:#465159}.wy-menu-vertical a:hover{background:#e5e9eb}
+.wy-menu-vertical header,.wy-menu-vertical p.caption{color:#295f73}
+.wy-menu-vertical li.current>a{border:0;background:#e6ebee}.wy-menu-vertical li.current{background:#fff}
+.rst-content h1,.rst-content h2,.rst-content h3{font-family:Georgia,'Times New Roman',serif;color:#242d32;font-weight:500}
+.rst-content h1{font-size:32px}.rst-content h2{font-size:24px}.rst-content p{line-height:1.75}
+.rst-content .math{overflow-x:auto;overflow-y:hidden}.rst-content .math .eqno{float:right;margin-left:18px}
+.rst-content table.docutils{width:100%;font-size:14px}.rst-content table.docutils td{white-space:normal;vertical-align:top}
+/* One rate vector supplies both phase balances. The controls isolate its outputs. */
+.coupling-figure {
+  container-type: inline-size;
+  margin: 1.75rem 0 1.5rem;
+  padding: 1rem 0 0;
+  border-block: 1px solid var(--line);
+}
+
+.figure-heading {
+  margin-bottom: .75rem;
+  color: var(--ink);
+  font: 600 1rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.coupling-controls {
+  display: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+@supports selector(:has(*)) {
+  .coupling-controls {
+    display: block;
+  }
+
+  .coupling-figure:has(input[value="gas"]:checked) [data-balance="surface"],
+  .coupling-figure:has(input[value="surface"]:checked) [data-balance="gas"] {
+    display: none;
+  }
+}
+
+.coupling-controls legend {
+  padding: 0;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.coupling-controls label {
+  display: inline-flex;
+  gap: .4rem;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: .35rem .65rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.coupling-controls input {
+  margin: 0;
+  accent-color: var(--teal);
+}
+
+.coupling-controls label:focus-within {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+  border-radius: .25rem;
+}
+
+.coupling-drawing { display: block; width: 100%; height: auto; }
+.coupling-drawing .gas-line { stroke: var(--teal); }
+.coupling-drawing .surface-line { stroke: var(--brown); }
+.coupling-drawing .parameter-line { stroke: #7d878d; }
+.coupling-drawing .feedback-line { stroke-width: 1.1; stroke-dasharray: 5 5; }
+.coupling-drawing .gas-text { fill: var(--teal); color: var(--teal); }
+.coupling-drawing .surface-text { fill: var(--brown); color: var(--brown); }
+.coupling-drawing .feedback-label { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.rate-outline { fill: #fbfcfc; stroke: #7d898f; }
+
+.figure-state, .figure-rate, .figure-balance, .figure-parameters, .figure-operator {
+  text-align: center;
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.figure-state > span, .figure-rate > span, .figure-balance > span, .figure-parameters > span {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.figure-balance small, .figure-parameters > span { font-size: 12px; }
+.figure-balance small { display: block; color: var(--muted); }
+.figure-operator { background: white; }
+.rst-content .coupling-drawing .math { overflow: visible; }
+.coupling-drawing mjx-container[display="true"] { margin: 12px 0 !important; }
+.figure-rate mjx-container { font-size: 94% !important; }
+.figure-state mjx-container { font-size: 135% !important; }
+.figure-balance mjx-container { font-size: 105% !important; }
+.figure-parameters mjx-container { font-size: 100% !important; }
+.figure-operator mjx-container { font-size: 115% !important; }
+
+.coupling-figure figcaption {
+  padding-block: .75rem 1rem;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.65;
+}
+
+.coupling-compact, .coupling-diagram-option { display: none; }
+
+@container (max-width: 52rem) {
+  .coupling-wide, .coupling-key { display: none; }
+  .coupling-compact { display: block; }
+  @supports selector(:has(*)) {
+    .coupling-diagram-option {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      min-height: 2.75rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .coupling-diagram-option input { margin: 0; accent-color: var(--teal); }
+    .coupling-figure:has(input[name="coupling-diagram"]:checked) .coupling-wide {
+      display: block;
+      overflow-x: auto;
+    }
+    .coupling-figure:has(input[name="coupling-diagram"]:checked) .coupling-key { display: inline; }
+    .coupling-figure:has(input[name="coupling-diagram"]:checked) .coupling-compact { display: none; }
+    .coupling-drawing { min-width: 54rem; }
+  }
+  .coupling-compact dl { margin: 0; }
+  .coupling-compact dt { padding-top: .7rem; border-top: 1px solid var(--line); }
+  .coupling-compact dt[data-balance="gas"] { color: var(--teal); }
+  .coupling-compact dt[data-balance="surface"] { color: var(--brown); }
+  .rst-content .coupling-compact dd { margin: .25rem 0 .75rem; line-height: 1.6; }
+}
+
+.coupling-wide:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+
+@media print {
+  .coupling-figure { container-type: normal; break-inside: avoid; }
+  .coupling-controls { display: none; }
+  .coupling-figure [data-balance] { display: revert !important; }
+}
+
+/* Gas evolution with a local algebraic surface closure. */
+.pssh-schematic {
+  container-type: inline-size;
+  margin: 1.5rem 0;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+}
+.rst-content ol.pssh-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 1rem 0 0;
+}
+.rst-content .pssh-flow li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: .55rem;
+  margin: 0;
+  padding: .85rem;
+  border-top: 2px solid var(--teal);
+  background: #f4f8f9;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.pssh-flow li strong { color: var(--teal); }
+.rst-content .pssh-flow li:nth-child(2) { border-color: var(--brown); background: #faf7f3; }
+.pssh-flow li:nth-child(2) strong { color: var(--brown); }
+.pssh-flow li + li::before {
+  content: "";
+  position: absolute;
+  left: -1.3rem;
+  top: 50%;
+  width: .55rem;
+  height: .55rem;
+  border: solid var(--muted);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.rst-content .pssh-return {
+  margin: .6rem 0 0;
+  padding: .5rem .85rem 0;
+  border-top: 1px dashed var(--teal);
+  color: var(--teal);
+  font-size: .9rem;
+}
+@container (max-width: 40rem) {
+  .rst-content ol.pssh-flow { grid-template-columns: 1fr; gap: 1.4rem; }
+  .pssh-flow li + li::before { top: -1rem; left: 50%; transform: rotate(135deg); }
+}

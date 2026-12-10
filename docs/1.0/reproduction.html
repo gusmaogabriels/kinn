@@ -1,0 +1,192 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Replay a published trajectory &mdash; kinn manual</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/scientific.css?v=d9f686ba" />
+      <link rel="stylesheet" type="text/css" href="_static/navigation.css?v=f8aabd7f" />
+      <link rel="stylesheet" type="text/css" href="_static/decay-refinement.css?v=0e6875a1" />
+      <link rel="stylesheet" type="text/css" href="_static/playground-layout.css?v=08700675" />
+
+  
+    <link rel="canonical" href="https://gusmaogabriels.github.io/kinn/docs/1.0/reproduction.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/navigation.js?v=d9302f3e"></script>
+      <script src="_static/kinetics.js?v=da2d8f8c"></script>
+      <script src="_static/playground-export.js?v=efd54465"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Model inputs and CLI reference" href="cli.html" />
+    <link rel="prev" title="Infer hidden surface coverage" href="adsorption.html" /> 
+</head>
+
+<body class="wy-body-for-nav">
+   
+  
+  <a class="circx-skip" href="#circx-content">Skip to content</a>
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/kinns-logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <span class="circx-release">Version 1.0</span>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Worked examples</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="playground.html">Forward and inverse playgrounds</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="playground.html#forward-predict-concentrations">Forward: predict concentrations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="playground.html#inverse-estimate-rate-constants">Inverse: estimate rate constants</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="forward.html">Predict a concentration trajectory</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="forward.html#predict-a-serial-reaction-in-the-playground">Predict a serial reaction in the playground</a></li>
+<li class="toctree-l2"><a class="reference internal" href="forward.html#run-the-a-b-example">Run the A ⇌ B example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="forward.html#train-with-python">Train with Python</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="inverse.html">Recover two rate constants</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="inverse.html#change-the-experiment-in-the-playground">Change the experiment in the playground</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inverse.html#run-the-a-b-example">Run the A ⇌ B example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inverse.html#train-with-python">Train with Python</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="adsorption.html">Infer hidden surface coverage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="adsorption.html#run-the-example">Run the example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="adsorption.html#train-with-python">Train with Python</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Replay a published trajectory</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#evaluate-the-checkpoint">Evaluate the checkpoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#inspect-the-two-trajectories">Inspect the two trajectories</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Model inputs and CLI reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#choose-the-training-formulation-and-problem">Choose the training formulation and problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#input-contract">Input contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#architecture-and-training">Architecture and training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#results-and-variance-propagation">Results and variance propagation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#jax-execution-and-timings">JAX execution and timings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#python-and-original-research-material">Python and original research material</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+  <a href="index.html">kinn <span>1.0</span></a>
+  <button class="circx-menu" type="button" aria-expanded="false" hidden>Menu</button>
+
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Replay a published trajectory</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/reproduction.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+  <div id="circx-content" tabindex="-1">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="replay-a-published-trajectory">
+<h1>Replay a published trajectory<a class="headerlink" href="#replay-a-published-trajectory" title="Link to this heading"></a></h1>
+<p>Evaluate a saved neural network from the <a class="reference external" href="https://arxiv.org/abs/2011.14473">original KINNs study</a>. The homogeneous forward case uses two initial conditions and a single pair of known rate constants. The release includes the checkpoint and mechanism.</p>
+<section id="evaluate-the-checkpoint">
+<h2>Evaluate the checkpoint<a class="headerlink" href="#evaluate-the-checkpoint" title="Link to this heading"></a></h2>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">kinnlib</span><span class="o">==</span><span class="m">1</span>.0
+kinn<span class="w"> </span>reproduce<span class="w"> </span>run<span class="w"> </span>trainer_fwd_0_alpha13<span class="w"> </span>--output<span class="w"> </span>paper-example
+</pre></div>
+</div>
+<p>Use a new output directory. The command evaluates the saved weights, reconstructs the reference trajectories and exports both datasets.</p>
+</section>
+<section id="inspect-the-two-trajectories">
+<h2>Inspect the two trajectories<a class="headerlink" href="#inspect-the-two-trajectories" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">output</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"paper-example"</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">output</span> <span class="o">/</span> <span class="s2">"result.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"rate_constants"</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">output</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"trajectory-*.csv"</span><span class="p">)):</span>
+    <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">()</span> <span class="k">as</span> <span class="n">stream</span><span class="p">:</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">stream</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">),</span> <span class="s2">"samples"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The local run returned rate constants of 10 and 1 and wrote <code class="docutils literal notranslate"><span class="pre">trajectory-1.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">trajectory-2.csv</span></code>. Each CSV contains the reference solution, the neural prediction and their derivative information. This example checks the archived model at its saved weights. To train a model from its initial parameters, start with <a class="reference internal" href="forward.html"><span class="std std-doc">the forward tutorial</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div></div>
+
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="adsorption.html" class="btn btn-neutral float-left" title="Infer hidden surface coverage" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cli.html" class="btn btn-neutral float-right" title="Model inputs and CLI reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, kinn contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

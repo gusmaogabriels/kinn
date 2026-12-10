@@ -1,0 +1,98 @@
+.decay-explorer {
+  margin: 1.5rem 0;
+  padding: 1rem 0;
+  max-width: 46rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.decay-explorer[hidden] {
+  display: none;
+}
+
+.rst-content .decay-explorer figcaption {
+  margin-bottom: 1rem;
+  font-style: normal;
+  text-align: left;
+  line-height: 1.55;
+}
+
+.rst-content .decay-explorer label {
+  display: inline;
+  margin-right: 0.45rem;
+}
+
+.decay-explorer select {
+  min-height: 2.5rem;
+  min-width: 4rem;
+  font: inherit;
+}
+
+.decay-explorer select:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.decay-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin: 1rem 0 0.5rem;
+  font-size: 0.875rem;
+}
+
+.decay-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.decay-legend i {
+  display: inline-block;
+  width: 1.5rem;
+}
+
+.decay-key-exact {
+  border-top: 2px solid var(--teal);
+}
+
+.decay-key-nodes {
+  position: relative;
+  border-top: 2px dashed var(--brown);
+}
+
+.decay-key-nodes::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brown);
+}
+
+.decay-plot {
+  display: block;
+  width: 100%;
+  height: 236px;
+  overflow: visible;
+}
+
+.decay-plot text {
+  font: 12px system-ui, sans-serif;
+  fill: var(--ink);
+}
+
+.decay-grid { stroke: var(--line); }
+.decay-axis { stroke: var(--muted); fill: none; }
+.decay-exact { stroke: var(--teal); stroke-width: 2.4; fill: none; }
+.decay-discrete { stroke: var(--brown); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+.decay-node { fill: var(--brown); }
+
+.decay-result {
+  display: block;
+  margin-top: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+}

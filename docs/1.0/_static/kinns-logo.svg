@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="56" viewBox="0 0 152 56" role="img" aria-labelledby="name">
+  <title id="name">kinn</title>
+  <g fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#295f73" d="M8 8 V45"/>
+    <path stroke="#295f73" d="M8 30 C15 27 20 22 25 16 S33 8 40 8"/>
+    <path stroke="#845a37" d="M18 23.5 C24 29 27 37 33 41 S39 45 43 45"/>
+  </g>
+  <g fill="#f5f6f7" stroke-width="2.7">
+    <g stroke="#295f73">
+      <circle cx="8" cy="8" r="3.2"/>
+      <circle cx="8" cy="45" r="3.2"/>
+      <circle cx="40" cy="8" r="3.2"/>
+    </g>
+    <circle cx="43" cy="45" r="3.2" stroke="#845a37"/>
+  </g>
+  <text x="57" y="42" fill="#242d32" font-family="Georgia,serif" font-size="44" font-weight="bold" letter-spacing="-1.7">kinn</text>
+</svg>
