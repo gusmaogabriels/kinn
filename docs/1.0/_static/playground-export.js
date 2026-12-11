@@ -30,7 +30,7 @@ function convertPlayground(snapshot) {
       });
       return {times:e.times, values:e.observations, collocation_times:e.collocationTimes, future};
     });
-    return {problem, notes:"This example script uses kinnlib’s network and kinetic model with fixed rates and 3,000 Adam steps. The future measurements are used only to score predictions after training. Its JSON is input to the example script."};
+    return {problem, notes:"Python trains a fresh network for 3,000 Adam steps using the exported measurements, fixed rates and physics sample times. It predicts concentrations at the crosses and saves those predictions and their root mean square error in kinn_forward_result.json."};
   }
   if (inverse) {
     problem.observed_species = species;
@@ -47,7 +47,7 @@ function convertPlayground(snapshot) {
     const lo=times[0], hi=times[times.length-1];
     const inside=sortedUnique(e.collocationTimes.filter(x=>x>=lo && x<=hi));
     if(inside.length<3) throw Error("Widen the observation window to include at least three distinct collocation times.");
-    if(e.collocationTimes.some(x=>x<lo||x>hi)) notes.add("Collocation points outside the observation interval are excluded.");
+    if(e.collocationTimes.some(x=>x<lo||x>hi)) notes.add("The browser also samples physics outside the measurement interval. The Python solver uses only the points inside it.");
     if (!inverse && hi > inside[inside.length - 1] + 1e-9) {
       const cutoff = Number(inside[inside.length - 1].toPrecision(5));
       notes.add("Experiment " + (i + 1) + " checks the equations through t = " + cutoff +
@@ -59,9 +59,12 @@ function convertPlayground(snapshot) {
     if(inverse) row.values=e.observations;
     return row;
   });
-  if(inverse) notes.add("The local fit starts from the displayed rates and fresh network weights.");
   if(inverse && method==="fixed") notes.add("The two objectives weight opposite terms; Python uses the reciprocal of the playground’s physics weight.");
-  notes.add("Python uses the exported collocation points and its own training schedule and stopping criteria.");
+  if (inverse) {
+    const introduction = "Python starts a fresh fit from the rates currently displayed in the figure. kinn.solve fits the rates and concentrations, then saves them with the stopping status in kinn_inverse_result.json.";
+    return {problem, notes:[introduction, ...notes].join(" ")};
+  }
+  notes.add("Python uses the exported physics sample times and its own stopping criteria.");
   return {problem,notes:[...notes].join(" ")};
 }
 
@@ -73,7 +76,7 @@ function connectExporter(area, panel) {
   const downloads=[panel.querySelector("[data-json]"), panel.querySelector("[data-script]")];
   let previous="", pending="", lastResponse=0, requestedDownload=null;
   function clearLinks(){for(const a of downloads){if(a.hasAttribute("href"))URL.revokeObjectURL(a.href);a.removeAttribute("href");a.hidden=true;}}
-  function message(text){previous="";clearLinks();status.textContent=text;code.textContent="";command.hidden=true;note.textContent="";}
+  function message(text){previous="";clearLinks();status.textContent=text;panel.querySelector("details").hidden=true;code.textContent="";command.hidden=true;note.textContent="";}
   function refresh(){pending=String(++refresh.sequence);frame.contentWindow.postMessage({type:"kinn:export-request",version:1,requestId:pending},origin);}
   refresh.sequence=0;
   window.addEventListener("message",event=>{
@@ -102,7 +105,11 @@ function connectExporter(area, panel) {
       downloads[1].download = scriptFile;
       clearLinks(); previous=json;
       [json,py].forEach((s,i)=>{downloads[i].href=URL.createObjectURL(new Blob([s],{type:i?"text/x-python":"application/json"}));downloads[i].hidden=false;});
-      status.textContent=d.problem.reaction+" · "+problem.species.join(", ")+" · "+problem.mode+" · "+problem.method+" · "+problem.datasets.map(r=>r.times.length).join(" + ")+" sample times";
+      const times = problem.datasets.reduce((sum, row) => sum + row.times.length, 0);
+      const future = problem.datasets.reduce((sum, row) => sum + (row.future?.times.length || 0), 0);
+      status.textContent = problem.species.join(", ") + " · " + times + " sample times" +
+        (future ? " · " + future + " held-out times" : "");
+      panel.querySelector("details").hidden=false;
       command.hidden=false;
       command.textContent="python -m pip install kinnlib==1.0\npython "+scriptFile;
       note.textContent=notes;

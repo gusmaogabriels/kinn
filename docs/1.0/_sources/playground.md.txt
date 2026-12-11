@@ -1,33 +1,39 @@
 # Forward and inverse playgrounds
 
-Explore A ⇌ B ⇌ C from both directions. Each frame has its own experiment, training controls, and Python download.
+Use the same A ⇌ B ⇌ C experiment to predict concentrations or estimate rates.
 
-[Predict concentrations with known rates](#forward) · [Estimate rates from observations](#inverse)
+```{raw} html
+<nav class="kinn-mode-links" aria-label="Choose a playground">
+<a href="#forward">Forward</a><a href="#inverse">Inverse</a>
+</nav>
+```
 
 (forward)=
 ## Forward: predict concentrations
 
-Press **Train** in **Forward · Data**. The four rates stay fixed while the network fits the early concentration measurements (circles). Look to the right of the observation window: the faded crosses are future sample measurements withheld from the fit. Compare each cross with the curve of the same color. The purple ticks show where the model checks the kinetic equations, including in the future.
-
-```{include} _includes/playground-export.inc
-```
+Press **Train** to fit A, B and C with all four rate constants held fixed. The solid lines show the current network predictions. Circles are fitted measurements; crosses are later measurements held out for comparison. Purple ticks show where the kinetic equations are sampled, including beyond the observation window.
 
 ```{raw} html
+<div class="kinn-figure-links"><a href="#run-forward">Run in Python ↓</a><a href="https://www.gabrielgusmao.com/blog/kinns-playground/#rxn=serial&amp;mode=fwd&amp;algo=manual&amp;colloc=latin&amp;te=2.5">Open full playground ↗</a></div>
 <div class="kinn-playground" data-preset="forward"></div>
-<p><a href="https://www.gabrielgusmao.com/blog/kinns-playground/#rxn=serial&amp;mode=fwd&amp;algo=manual&amp;colloc=latin&amp;te=2.5">Open the full-page forward playground</a></p>
+<span id="run-forward"></span>
+```
+
+```{include} _includes/playground-export.inc
 ```
 
 
 (inverse)=
 ## Inverse: estimate rate constants
 
-For the same A ⇌ B ⇌ C sequence, start with observed concentrations and estimate the four directional rate constants. Set the noise to zero for a first fit, press **Train**, then raise the noise and compare your estimates.
-
-```{include} _includes/playground-export.inc
-```
+Press **Train** to estimate the four directional rate constants together with the concentration curves. Compare the solid predictions with the measured circles and the dashed synthetic reference. Crosses mark held-out measurements. The loss plot below tracks training progress by epoch.
 
 ```{raw} html
+<div class="kinn-figure-links"><a href="#run-inverse">Run in Python ↓</a><a href="https://www.gabrielgusmao.com/blog/kinns-playground/#rxn=serial&amp;mode=inv&amp;algo=mle&amp;colloc=latin">Open full playground ↗</a></div>
 <div class="kinn-playground" data-preset="inverse"></div>
-<p><a href="https://www.gabrielgusmao.com/blog/kinns-playground/#rxn=serial&amp;mode=inv&amp;algo=mle&amp;colloc=latin">Open the full-page inverse playground</a></p>
+<span id="run-inverse"></span>
+```
+
+```{include} _includes/playground-export.inc
 ```
 

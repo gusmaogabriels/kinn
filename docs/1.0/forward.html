@@ -12,7 +12,7 @@
       <link rel="stylesheet" type="text/css" href="_static/scientific.css?v=d9f686ba" />
       <link rel="stylesheet" type="text/css" href="_static/navigation.css?v=f8aabd7f" />
       <link rel="stylesheet" type="text/css" href="_static/decay-refinement.css?v=0e6875a1" />
-      <link rel="stylesheet" type="text/css" href="_static/playground-layout.css?v=08700675" />
+      <link rel="stylesheet" type="text/css" href="_static/playground-layout.css?v=25175459" />
 
   
     <link rel="canonical" href="https://gusmaogabriels.github.io/kinn/docs/1.0/forward.html" />
@@ -22,8 +22,8 @@
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/navigation.js?v=d9302f3e"></script>
-      <script src="_static/kinetics.js?v=da2d8f8c"></script>
-      <script src="_static/playground-export.js?v=efd54465"></script>
+      <script src="_static/kinetics.js?v=538d846a"></script>
+      <script src="_static/playground-export.js?v=4d33587a"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -183,20 +183,21 @@
 <p>At 1 s the local run predicted A = 0.36634 and B = 0.63362. The analytic values are 0.36652 and 0.63348.</p>
 <section id="predict-a-serial-reaction-in-the-playground">
 <h2>Predict a serial reaction in the playground<a class="headerlink" href="#predict-a-serial-reaction-in-the-playground" title="Link to this heading"></a></h2>
-<p>Press <strong>Train</strong> in <strong>Forward · Data</strong>. The four rates stay fixed while the network fits the early concentration measurements (circles). Look to the right of the observation window: the faded crosses are future sample measurements withheld from the fit. Compare each cross with the curve of the same color. The purple ticks show where the model checks the kinetic equations, including in the future.</p>
-<section class="kinn-export" aria-label="Run this experiment in Python">
-<strong>Train this experiment with Python</strong>
-<p data-status role="status">Loading the experiment settings.</p>
-<p><a class="btn btn-neutral" data-script download hidden>Download training script</a>
-<a class="btn btn-neutral" data-json download hidden>Download input JSON</a></p>
+<p>Press <strong>Train</strong> to fit A, B and C with all four rate constants held fixed. The solid lines show the current network predictions. Circles are fitted measurements; crosses are later measurements held out for comparison. Purple ticks show where the kinetic equations are sampled, including beyond the observation window.</p>
+<div class="kinn-figure-links"><a href="#run-forward">Run in Python ↓</a><a href="https://www.gabrielgusmao.com/blog/kinns-playground/#rxn=serial&amp;mode=fwd&amp;algo=manual&amp;colloc=latin&amp;te=2.5">Open full playground ↗</a></div>
+<div class="kinn-playground" data-preset="forward"></div>
+<span id="run-forward"></span><section class="kinn-export" aria-label="Local Python run">
+<h3>Run this experiment in Python</h3>
+<p data-note></p>
+<p class="kinn-snapshot" data-status role="status">Loading settings from the figure…</p>
+<div class="kinn-downloads">
+<a data-script download hidden>Download Python script</a>
+<a data-json download hidden>Input JSON</a>
+</div>
 <pre data-command hidden></pre>
-<details><summary>See the kinn code and training settings</summary>
-<p>With the input JSON in your working directory, this Python code runs the fit and saves the result. The downloadable script includes the input data.</p>
-<pre data-python></pre><p data-note></p>
-<p>Check <code>status</code> in the saved result. <code>converged</code> means the fit met its stopping criteria. <code>max_epochs</code> means it reached the training budget.</p>
-</details>
-</section><div class="kinn-playground" data-preset="forward"></div>
-<p><a href="https://www.gabrielgusmao.com/blog/kinns-playground/#rxn=serial&amp;mode=fwd&amp;algo=manual&amp;colloc=latin&amp;te=2.5">Open the full-page forward playground</a></p></section>
+<details hidden><summary>Python source for the input JSON</summary>
+<pre data-python></pre></details>
+</section></section>
 <section id="run-the-a-b-example">
 <h2>Run the A ⇌ B example<a class="headerlink" href="#run-the-a-b-example" title="Link to this heading"></a></h2>
 <p>Install the release with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">kinnlib==1.0</span></code>. From an empty working directory, run:</p>

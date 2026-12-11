@@ -12,7 +12,7 @@
       <link rel="stylesheet" type="text/css" href="_static/scientific.css?v=d9f686ba" />
       <link rel="stylesheet" type="text/css" href="_static/navigation.css?v=f8aabd7f" />
       <link rel="stylesheet" type="text/css" href="_static/decay-refinement.css?v=0e6875a1" />
-      <link rel="stylesheet" type="text/css" href="_static/playground-layout.css?v=08700675" />
+      <link rel="stylesheet" type="text/css" href="_static/playground-layout.css?v=25175459" />
 
   
     <link rel="canonical" href="https://gusmaogabriels.github.io/kinn/docs/1.0/inverse.html" />
@@ -22,8 +22,8 @@
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="_static/navigation.js?v=d9302f3e"></script>
-      <script src="_static/kinetics.js?v=da2d8f8c"></script>
-      <script src="_static/playground-export.js?v=efd54465"></script>
+      <script src="_static/kinetics.js?v=538d846a"></script>
+      <script src="_static/playground-export.js?v=4d33587a"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -183,20 +183,21 @@
 <p>The fitted forward and reverse rate constants were 1.9900 and 0.9918 per second. Compare these with the generating values of 2 and 1.</p>
 <section id="change-the-experiment-in-the-playground">
 <h2>Change the experiment in the playground<a class="headerlink" href="#change-the-experiment-in-the-playground" title="Link to this heading"></a></h2>
-<p>For the same A ⇌ B ⇌ C sequence, start with observed concentrations and estimate the four directional rate constants. Set the noise to zero for a first fit, press <strong>Train</strong>, then raise the noise and compare your estimates.</p>
-<section class="kinn-export" aria-label="Run this experiment in Python">
-<strong>Train this experiment with Python</strong>
-<p data-status role="status">Loading the experiment settings.</p>
-<p><a class="btn btn-neutral" data-script download hidden>Download training script</a>
-<a class="btn btn-neutral" data-json download hidden>Download input JSON</a></p>
+<p>Press <strong>Train</strong> to estimate the four directional rate constants together with the concentration curves. Compare the solid predictions with the measured circles and the dashed synthetic reference. Crosses mark held-out measurements. The loss plot below tracks training progress by epoch.</p>
+<div class="kinn-figure-links"><a href="#run-inverse">Run in Python ↓</a><a href="https://www.gabrielgusmao.com/blog/kinns-playground/#rxn=serial&amp;mode=inv&amp;algo=mle&amp;colloc=latin">Open full playground ↗</a></div>
+<div class="kinn-playground" data-preset="inverse"></div>
+<span id="run-inverse"></span><section class="kinn-export" aria-label="Local Python run">
+<h3>Run this experiment in Python</h3>
+<p data-note></p>
+<p class="kinn-snapshot" data-status role="status">Loading settings from the figure…</p>
+<div class="kinn-downloads">
+<a data-script download hidden>Download Python script</a>
+<a data-json download hidden>Input JSON</a>
+</div>
 <pre data-command hidden></pre>
-<details><summary>See the kinn code and training settings</summary>
-<p>With the input JSON in your working directory, this Python code runs the fit and saves the result. The downloadable script includes the input data.</p>
-<pre data-python></pre><p data-note></p>
-<p>Check <code>status</code> in the saved result. <code>converged</code> means the fit met its stopping criteria. <code>max_epochs</code> means it reached the training budget.</p>
-</details>
-</section><div class="kinn-playground" data-preset="inverse"></div>
-<p><a href="https://www.gabrielgusmao.com/blog/kinns-playground/#rxn=serial&amp;mode=inv&amp;algo=mle&amp;colloc=latin">Open the full-page inverse playground</a></p></section>
+<details hidden><summary>Python source for the input JSON</summary>
+<pre data-python></pre></details>
+</section></section>
 <section id="run-the-a-b-example">
 <h2>Run the A ⇌ B example<a class="headerlink" href="#run-the-a-b-example" title="Link to this heading"></a></h2>
 <p>Install the release with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">kinnlib==1.0</span></code>. From an empty working directory, run:</p>
