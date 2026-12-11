@@ -8,14 +8,15 @@ The fitted forward and reverse rate constants were 1.9900 and 0.9918 per second.
 
 ## Change the experiment in the playground
 
-For the same A ⇌ B ⇌ C sequence, start with observed concentrations and estimate the four directional rate constants. Set the noise to zero for a first fit, press **Train**, then raise the noise and compare your estimates.
-
-```{include} _includes/playground-export.inc
-```
+Press **Train** to estimate the four directional rate constants together with the concentration curves. Compare the solid predictions with the measured circles and the dashed synthetic reference. Crosses mark held-out measurements. The loss plot below tracks training progress by epoch.
 
 ```{raw} html
+<div class="kinn-figure-links"><a href="#run-inverse">Run in Python ↓</a><a href="https://www.gabrielgusmao.com/blog/kinns-playground/#rxn=serial&amp;mode=inv&amp;algo=mle&amp;colloc=latin">Open full playground ↗</a></div>
 <div class="kinn-playground" data-preset="inverse"></div>
-<p><a href="https://www.gabrielgusmao.com/blog/kinns-playground/#rxn=serial&amp;mode=inv&amp;algo=mle&amp;colloc=latin">Open the full-page inverse playground</a></p>
+<span id="run-inverse"></span>
+```
+
+```{include} _includes/playground-export.inc
 ```
 
 

@@ -8,14 +8,15 @@ At 1 s the local run predicted A = 0.36634 and B = 0.63362. The analytic values 
 
 ## Predict a serial reaction in the playground
 
-Press **Train** in **Forward · Data**. The four rates stay fixed while the network fits the early concentration measurements (circles). Look to the right of the observation window: the faded crosses are future sample measurements withheld from the fit. Compare each cross with the curve of the same color. The purple ticks show where the model checks the kinetic equations, including in the future.
-
-```{include} _includes/playground-export.inc
-```
+Press **Train** to fit A, B and C with all four rate constants held fixed. The solid lines show the current network predictions. Circles are fitted measurements; crosses are later measurements held out for comparison. Purple ticks show where the kinetic equations are sampled, including beyond the observation window.
 
 ```{raw} html
+<div class="kinn-figure-links"><a href="#run-forward">Run in Python ↓</a><a href="https://www.gabrielgusmao.com/blog/kinns-playground/#rxn=serial&amp;mode=fwd&amp;algo=manual&amp;colloc=latin&amp;te=2.5">Open full playground ↗</a></div>
 <div class="kinn-playground" data-preset="forward"></div>
-<p><a href="https://www.gabrielgusmao.com/blog/kinns-playground/#rxn=serial&amp;mode=fwd&amp;algo=manual&amp;colloc=latin&amp;te=2.5">Open the full-page forward playground</a></p>
+<span id="run-forward"></span>
+```
+
+```{include} _includes/playground-export.inc
 ```
 
 

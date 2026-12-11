@@ -62,3 +62,22 @@ function mountPlayground(container) {
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".kinn-playground").forEach(mountPlayground);
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const nav = document.querySelector(".kinn-mode-links");
+  if (!nav) return;
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.querySelector(link.hash).closest("section"));
+  function showExperiment() {
+    const target = document.getElementById(location.hash.slice(1));
+    const active = Math.max(0, sections.findIndex(section => section.contains(target)));
+    sections.forEach((section, index) => {
+      section.hidden = index !== active;
+      if (index === active) links[index].setAttribute("aria-current", "true");
+      else links[index].removeAttribute("aria-current");
+    });
+    if (target && sections[active].contains(target)) target.scrollIntoView();
+  }
+  window.addEventListener("hashchange", showExperiment);
+  showExperiment();
+});
